@@ -196,7 +196,7 @@ technic_cnc.register_all(
 
 technic_cnc.register_all(
 	"default:tree",
-	{snappy = 1, choppy = 2, oddly_breakable_by_hand = 2, flammable = 3, wood = 1, not_in_creative_inventory = 1},
+	{snappy = 1, choppy = 2, oddly_breakable_by_hand = 2, flammable = 3, not_in_creative_inventory = 1},
 	{"default_tree.png"},
 	S("Tree")
 )

@@ -112,6 +112,17 @@ ethereal_stone_ladder.png
 		Ethereal NG Mod (https://notabug.org/tenplus1/ethereal)
 	License: MIT
 
+quartzy_brick_white.png
+quartzy_chiseled_white_side.png
+quartzy_chiseled_white_top.png
+quartzy_pillar_white_side.png
+quartzy_pillar_white_top.png
+	Original author: Norbert Thien, multimediamobil – Region Süd (mmmsued) <https://minetest-modding.weebly.com/>
+	Unmodified
+	Source:
+		Quartzy Mod (https://github.com/mmmsued/quartzy)
+	License: CC BY-SA 3.0
+
 stoneblocks_lantern_blue_lit.png
 stoneblocks_lantern_blue.png
 stoneblocks_lantern_green_lit.png

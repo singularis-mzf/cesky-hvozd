@@ -1384,11 +1384,29 @@ Prohlášení autora/ky na [fóru](https://forum.minetest.net/viewtopic.php?f=4&
 * Zdroj: [https://github.com/Lokrates/Polygonia\_64px](https://github.com/Lokrates/Polygonia\_64px), revize f28901e5e990aee6f78fca80dce03129b90d4d6a
 * Původní licence: CC BY-SA 4.0
 
+## Quartzy (quartzy)
+
+* Zdroj: [https://github.com/mmmsued/quartzy](https://github.com/mmmsued/quartzy), revize b1a52e79781274d70c727b2926607eebbf2b0ee0
+* Původní licence: LGPLv3 pro zdrojový kód, CC BY-SA 3.0 pro média.
+* [ContentDB](https://content.luanti.org/packages/mmmsued/quartzy/)
+
+## Real Fantasy (realfantasy)
+
+* Zdroj: [https://content.luanti.org/packages/Fhelron/realfantasy/](https://content.luanti.org/packages/Fhelron/realfantasy/), verze 1.1
+* Původní licence: CC BY-SA 4.0
+* [ContentDB](https://content.luanti.org/packages/Fhelron/realfantasy/)
+
 ## Scythes & Sickles (sickles)
 
 * Zdroj: [https://github.com/t-affeldt/sickles](https://github.com/t-affeldt/sickles), revize 64f88263e223c0eb22a0721cda0e9680c65f5267
 * Původní licence: kód LGPLv3, textury CC BY-SA 3.0 a CC BY-SA 4.0
 * [ContentDB](https://content.minetest.net/packages/TestificateMods/sickles/)
+
+## SharpNet Photo Realism (sharpnet\_textures)
+
+* Zdroj: [https://github.com/Sharpik/Minetest-SharpNet-Photo-Realism-Texturespack](https://github.com/Sharpik/Minetest-SharpNet-Photo-Realism-Texturespack), revize a9b3d8805d84b44d1d7cb497ef092cf834bfe61e
+* Původní licence: část souborů Unlicense, zbytek GPLv3 nebo CC BY-SA nejasné verze.
+* [ContentDB](https://content.minetest.net/packages/Sharpik/sharpnet\_textures/)
 
 ## Skybox Textures (skybox)
 
@@ -1455,22 +1473,6 @@ Prohlášení autora/ky na [fóru](https://forum.minetest.net/viewtopic.php?f=4&
 * Zdroj: [https://codeberg.org/Wuzzy/xdecor-libre](https://codeberg.org/Wuzzy/xdecor-libre), revize 902674e8db4f324e14e68cb9d9a1eba954220d78
 * Původní licence: kód BSD, média různé
 * [ContentDB](https://content.minetest.net/packages/Wuzzy/xdecor/)
-
-# Ostatní použité zdroje 2
-
-Z následujících zdrojů jsou v repozitáři pouze kontrolní součty souborů (převážně z kapacitních důvodů), ale mám je uschované pro případ potřeby.
-
-## Real Fantasy (realfantasy)
-
-* Zdroj: [https://content.luanti.org/packages/Fhelron/realfantasy/](https://content.luanti.org/packages/Fhelron/realfantasy/), verze 1.1
-* Původní licence: CC BY-SA 4.0
-* [ContentDB](https://content.luanti.org/packages/Fhelron/realfantasy/)
-
-## SharpNet Photo Realism (sharpnet\_textures)
-
-* Zdroj: [https://github.com/Sharpik/Minetest-SharpNet-Photo-Realism-Texturespack](https://github.com/Sharpik/Minetest-SharpNet-Photo-Realism-Texturespack), revize a9b3d8805d84b44d1d7cb497ef092cf834bfe61e
-* Původní licence: část souborů Unlicense, zbytek GPLv3 nebo CC BY-SA nejasné verze.
-* [ContentDB](https://content.minetest.net/packages/Sharpik/sharpnet\_textures/)
 
 # Ostatní soubory
 

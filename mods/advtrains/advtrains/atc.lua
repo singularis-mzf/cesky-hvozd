@@ -5,22 +5,52 @@ local atc={}
 
 local eval_conditional
 
--- ATC persistence table. advtrains.atc is created by init.lua when it loads the save file.
+-- ATC persistence tables. advtrains.atc is created by init.lua when it loads the save file.
 atc.controllers = {}
-function atc.load_data(data)
-	local temp = data and data.controllers or {}
-	--transcode atc controller data to node hashes: table access times for numbers are far less than for strings
-	for pts, data in pairs(temp) do
-		if type(pts)=="number" then
-			pts=minetest.pos_to_string(minetest.get_position_from_hash(pts))
+atc.split_controllers = {}
+local function transcode_atc_data(dst, src)
+	if src then
+		--transcode atc controller data to node hashes: table access times for numbers are far less than for strings
+		for pts, data in pairs(src) do
+			if type(pts)=="number" then
+				pts=minetest.pos_to_string(minetest.get_position_from_hash(pts))
+			end
+			dst[pts] = data
 		end
-		atc.controllers[pts] = data
+	end
+end
+function atc.load_data(data)
+	if data then
+		transcode_atc_data(atc.controllers, data.controllers)
+		transcode_atc_data(atc.split_controllers, data.split_controllers)
 	end
 end
 function atc.save_data()
-	return {controllers = atc.controllers}
+	return {
+		controllers = atc.controllers,
+		split_controllers = atc.split_controllers,
+	}
 end
 --contents: {command="...", arrowconn=0-15 where arrow points}
+
+atc.formspec_help_content = "".. -- zformátováno pro vložení do „table[]“ ve formspecu, formát tablecolumns[text;text]
+	"S{0-20|M},Zpomalí/zrychlí na zadanou rychlost,"..
+	"SM,Zrychlí na maximální rychlost,"..
+	"B{0-20},Zpomalí na zadanou rychlost,"..
+	"W,Počká na dosažení cílové rychlosti,"..
+	"D{0-...},Počká zadaný počet sekund,"..
+	"R,Pokud vlak stojí\\, obrátí směr jízdy,"..
+	"OL,Otevře levé dveře,"..
+	"OR,Otevře pravé dveře,"..
+	"OC,Zavře všechny dveře,"..
+	"K,Vyhodí cestující (ne strojvedoucí/ho),"..
+	"Cpl,(Za jízdy) očekávat náraz do vagonu\\, připojit ho a pokračovat.,"..
+	"A0,Vypne ARS,"..
+	"A1,Zapne ARS,"..
+	"I+ {...}\\;,Vykonat\\, pokud jede vlak po směru šipky,"..
+	"I- {...}\\;,Nevykonat (ř.obvod je jednosměrný),"..
+	"I<{0-20} {...}\\;,Vykonat\\, je-li rychlost menší než uvedená,"..
+	",(analogicky pro op. <=\\, >= a >)"
 
 --general
 function atc.train_set_command(train, command, arrow)
@@ -151,13 +181,7 @@ local function get_formspec(custom_state)
 		"textarea[0.25,9.25;3,2.25;ars;vlaky\\, pro které platí:;"..F(custom_state.ars).."]"..
 		"label[3.5,6.55;nápověda:]"..
 		"tablecolumns[text;text]"..
-		"table[3.5,6.75;8.25,4.75;atc_help;S{0-20|M},Zpomalí/zrychlí na zadanou rychlost,SM,Zrychlí na maximální rychlost,"..
-		"B{0-20},Zpomalí na zadanou rychlost,W,Počká na dosažení cílové rychlosti,D{0-...},Počká zadaný počet sekund,"..
-		"R,Pokud vlak stojí\\, obrátí směr jízdy,OL,Otevře levé dveře,OR,Otevře pravé dveře,OC,Zavře všechny dveře,"..
-		"K,Vyhodí cestující (ne strojvedoucí/ho),Cpl,Počkat na náraz do vagonu a připojit ho,"..
-		"A0,Vypne ARS,A1,Zapne ARS,I+ {...}\\;,Vykonat\\, pokud jede vlak po směru šipky,"..
-		"I- {...}\\;,Nevykonat (ř.obvod je jednosměrný),I<{0-20} {...}\\;,Vykonat\\, je-li rychlost menší než uvedená"..
-		",,(analogicky pro op. <=\\, >= a >);]",
+		"table[3.5,6.75;8.25,4.75;atc_help;"..atc.formspec_help_content..";]",
 		"button_exit[0.25,11.75;11.5,0.75;save;Uložit]"..
 		"tooltip[line;Nová linka na odjezdu. Prázdné pole = zachovat stávající linku. Pro smazání linky zadejte znak -]"..
 		"tooltip[routingcode;Nový směrový kód na odjezdu. Prázdné pole = zachovat stávající směrový kód. Pro smazání kódu vlaku zadejte znak -]"..
@@ -177,7 +201,7 @@ local function get_formspec(custom_state)
 	return table.concat(formspec)
 end
 
-local function limit_text(t, limit)
+function atc.limit_text(t, limit)
 	local tbl = t:split("\n")
 	if #tbl <= limit then
 		return t
@@ -188,6 +212,7 @@ local function limit_text(t, limit)
 		return table.concat(tbl, "\n")
 	end
 end
+local limit_text = atc.limit_text
 
 local function formspec_callback(custom_state, player, formname, fields)
 	local pos = custom_state.pos
@@ -376,6 +401,38 @@ local matchptn={
 	end,
 	["Cpl"]=function(id, train)
 		train.atc_wait_autocouple=true
+		return 3
+	end,
+	["Spl"]=function(id, train)
+		-- internal ATC command for ATC split rail
+		-- consumes train.split_atc arguments
+		local split_data = train.split_atc
+		train.split_atc = nil
+		if split_data == nil then
+			atwarn(sid(id), "ATC warning: no train split data!")
+			return 3
+		elseif train.velocity > 0 then
+			atwarn(sid(id), "ATC warning: train wasn't split, because it's moving!")
+			return 3
+		elseif atc.split_controllers[split_data.pts] == nil then
+			atwarn(sid(id), "ATC warning: expected split rail no longer exists!")
+			return 3
+		end
+		local new_train_id
+		if split_data.mode == "fc" then
+			new_train_id = advtrains.split_train_at_fc(train)
+		else
+			new_train_id = advtrains.split_train_at_index(train, split_data.index)
+		end
+		if new_train_id then
+			local new_train = assert(advtrains.trains[new_train_id])
+			if split_data.command_back ~= nil and split_data.command_back ~= "" then
+				atc.train_set_command(new_train, split_data.command_back, true)
+				atprint("Split train: rear part", new_train_id, "gets ATC command:", split_data.command_back)
+			end
+		else
+			atwarn(sid(id), "ATC warning: Splitting the train failed!")
+		end
 		return 3
 	end,
 	["G"]=function(id, train)

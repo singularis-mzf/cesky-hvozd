@@ -687,7 +687,7 @@ advtrains.register_tracks("default", {
 	get_additional_definiton = advtrains.atc_function
 }, advtrains.trackpresets.t_30deg_straightonly)
 
-minetest.register_craft({
+core.register_craft({
 	output = "advtrains:dtrack_atc_placer",
 	recipe = {
 		{"mesecons_microcontroller:microcontroller0000", ""},
@@ -695,6 +695,27 @@ minetest.register_craft({
 	},
 })
 
+-- atc split track
+advtrains.register_tracks("default", {
+	nodename_prefix = "advtrains:dtrack_split",
+	texture_prefix = "advtrains_dtrack_split",
+	models_prefix = "advtrains_dtrack",
+	models_suffix = ".b3d",
+	shared_texture = "advtrains_dtrack_shared_split.png",
+	description = attrans("ATC split rail"),
+	formats = {},
+	get_additional_definiton = assert(advtrains.split_atc_function),
+}, advtrains.trackpresets.t_30deg_straightonly)
+
+core.register_craft({
+	output = "advtrains:dtrack_split_placer",
+	recipe = {
+		{"mesecons_microcontroller:microcontroller0000", "", "mesecons_microcontroller:microcontroller0000"},
+		{"", "advtrains:dtrack_placer", ""},
+		{"", "", ""},
+	},
+})
+	
 -- Tracks for loading and unloading trains
 -- Copyright (C) 2017 Gabriel Pérez-Cerezo <gabriel@gpcf.eu>
 

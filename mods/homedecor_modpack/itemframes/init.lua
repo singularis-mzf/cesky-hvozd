@@ -5,6 +5,24 @@ local S = minetest.get_translator("itemframes")
 local entity_args = {}
 local sd_disallow = minetest.get_modpath("screwdriver") and screwdriver.disallow or nil
 
+local function is_duplicate(this_entity, that_obj)
+	local luaentity = that_obj:get_luaentity()
+	if not luaentity or luaentity.name ~= "itemframes:item" or luaentity.nodename ~= this_entity.nodename then
+		return false
+	end
+	return true
+	--[[
+	local properties = that_obj:get_properties()
+	if not properties then
+		return false
+	end
+	local textures = properties.textures
+	if not textures then
+		return false
+	end
+	return textures[1] == this_entity.texture ]]
+end
+
 minetest.register_entity("itemframes:item",{
 	initial_properties = {
 		hp_max = 1,
@@ -34,6 +52,14 @@ minetest.register_entity("itemframes:item",{
 		if self.nodename == "itemframes:pedestal" then
 			node_pos.y = node_pos.y - 1
 		end
+		local node = core.get_node(node_pos)
+		if self.nodename ~= nil and node.name ~= "ignore" and node.name ~= self.nodename then
+			core.log("warning", "[itemframes] Removing "..(self.texture or "nil").." found at "..
+				core.pos_to_string(vector.round(self.object:get_pos())).." because expected node "..
+				self.nodename.." it not found at "..core.pos_to_string(node_pos).." where there is "..node.name..".")
+			self.object:remove()
+			return
+		end
 		if self.texture ~= nil then
 			self.object:set_properties({textures = {self.texture}})
 		end
@@ -44,16 +70,9 @@ minetest.register_entity("itemframes:item",{
 			local entity_pos = vector.round(self.object:get_pos())
 			local objs = minetest.get_objects_inside_radius(entity_pos, 0.5)
 			for _, obj in ipairs(objs) do
-				if obj ~= self.object and
-				   obj:get_luaentity() and
-				   obj:get_luaentity().name == "itemframes:item" and
-				   obj:get_luaentity().nodename == self.nodename and
-				   obj:get_properties() and
-				   obj:get_properties().textures and
-				   obj:get_properties().textures[1] == self.texture then
-					minetest.log("action","[itemframes] Removing extra " ..
-						self.texture .. " found in " .. self.nodename .. " at " ..
-						minetest.pos_to_string(entity_pos))
+				if obj ~= self.object and is_duplicate(self, obj) then
+					core.log("action","[itemframes] Removing extra " ..
+						self.texture .. " found in " .. self.nodename .. " at " .. core.pos_to_string(entity_pos))
 					self.object:remove()
 					break
 				end
@@ -88,10 +107,13 @@ end
 
 local remove_item = function(pos, node)
 	local objs = nil
-	if node.name == "itemframes:frame" then
-		objs = minetest.get_objects_inside_radius(pos, .5)
-	elseif node.name == "itemframes:pedestal" then
-		objs = minetest.get_objects_inside_radius({x=pos.x,y=pos.y+1,z=pos.z}, .5)
+	local kind = core.get_item_group(node.name or "air", "itemframe")
+	if kind == 1 then
+		objs = core.get_objects_inside_radius(pos, .5)
+	elseif kind == 2 then
+		objs = core.get_objects_inside_radius({x=pos.x,y=pos.y+1,z=pos.z}, .5)
+	else
+		core.log("warning", "remove_item() called for unsupported node "..(node.name or "nil").."!")
 	end
 	if objs then
 		for _, obj in ipairs(objs) do
@@ -103,7 +125,7 @@ local remove_item = function(pos, node)
 end
 
 local function update_item(pos, node, meta)
-	local kind = minetest.get_item_group(node.name, "itemframe")
+	local kind = core.get_item_group(node.name, "itemframe")
 	if kind ~= 1 and kind ~= 2 then
 		return
 	end

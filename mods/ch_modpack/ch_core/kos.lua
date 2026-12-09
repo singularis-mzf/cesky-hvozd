@@ -176,35 +176,47 @@ function ch_core.vyhodit_predmet(player_name, stack, description)
 	return true
 end
 
--- přepsat minetest.item_drop:
-local old_minetest_item_drop = minetest.item_drop
-function minetest.item_drop(itemstack, dropper, pos)
-	if minetest.is_player(dropper) then
-		local player_name = assert(dropper:get_player_name())
-		local offline_charinfo = ch_data.offline_charinfo[player_name]
+-- přepsat core.item_drop:
+local original_item_drop = core.item_drop -- core.item_drop(itemstack, dropper, pos)
+-- local original_item_pickup = core.item_pickup -- core.item_pickup(itemstack, picker, pointed_thing, time_from_last_punch, ...)
+
+function core.item_drop(itemstack, dropper, pos)
+	local dropper_name
+	if core.is_player(dropper) then
+		local pinfo = ch_core.normalize_player(dropper)
+		dropper_name = pinfo.player_name
+		if pinfo.role == "new" then
+			core.log("action", "[ch_core/kos] "..dropper_name.." (new player) tried to drop "..itemstack:get_name().." "..itemstack:get_count().." at "..
+				core.pos_to_string(pos))
+			return itemstack, nil
+		end
+		local offline_charinfo = ch_data.offline_charinfo[dropper_name]
 		if
 			offline_charinfo ~= nil and
-			offline_charinfo.discard_drops ~= nil and
 			offline_charinfo.discard_drops == 1 and
-			ch_core.get_trash_inventory(player_name) ~= nil
+			ch_core.get_trash_inventory(dropper_name) ~= nil
 		then
-			ch_core.vyhodit_predmet(player_name, itemstack, "item_drop")
-			return ItemStack()
+			ch_core.vyhodit_predmet(dropper_name, itemstack, "item_drop") -- vyhodí předmět do koše
+			return ItemStack(), nil -- objekt nespawnován
 		end
-	end
-	local dropper_name = "???"
-	local dropper_pos = "(???)"
-	if dropper ~= nil and dropper.get_player_name ~= nil and dropper.get_pos ~= nil then
-		dropper_name = dropper:get_player_name()
-		dropper_pos = core.pos_to_string(vector.round(dropper:get_pos()))
-	elseif pos ~= nil then
-		dropper_pos = core.pos_to_string(vector.round(pos))
+	else
+		if dropper.get_player_name ~= nil then
+			dropper_name = dropper:get_player_name()
+		else
+			dropper_name = "???"
+		end
 	end
 	local item_name = itemstack:get_name()
 	if core.registered_items[item_name] ~= nil then
-		core.log("action", "Item drop: "..dropper_name.." dropped "..itemstack:get_count().." of '"..item_name.."' at "..dropper_pos)
+		core.log("action", "Item drop: "..dropper_name.." dropped "..itemstack:get_count().." of '"..item_name.."' at "..core.pos_to_string(pos))
 	end
-	return old_minetest_item_drop(itemstack, dropper, pos)
+	local result_stack, obj = original_item_drop(itemstack, dropper, pos)
+	if obj ~= nil then
+		obj:get_luaentity().dropper_name = dropper_name
+	else
+		core.log("warning", "Expected a spawned builtin item, but got nil")
+	end
+	return result_stack, obj
 end
 
 ch_core.close_submod("kos")

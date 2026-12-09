@@ -350,7 +350,7 @@ minetest.register_craft({
 	},
 })
 
--- atc track
+-- atc tracks
 advtrains.register_tracks("default", {
 	nodename_prefix="advtrains:dtrack_atc_concrete",
 	texture_prefix="advtrains_ctrack_atc",
@@ -359,7 +359,7 @@ advtrains.register_tracks("default", {
 	shared_texture="advtrains_ctrack_shared_atc.png",
 	description=attrans("ATC controller").." (betonové pražce)",
 	formats={},
-	get_additional_definiton = advtrains.atc_function
+	get_additional_definiton = assert(advtrains.atc_function)
 }, advtrains.trackpresets.t_30deg_straightonly)
 
 minetest.register_craft({
@@ -367,6 +367,26 @@ minetest.register_craft({
 	recipe = {
 		{"mesecons_microcontroller:microcontroller0000", ""},
 		{"advtrains:dtrack_concrete_placer", ""},
+	},
+})
+
+advtrains.register_tracks("default", {
+	nodename_prefix = "advtrains:dtrack_split_concrete",
+	texture_prefix = "advtrains_ctrack_split",
+	models_prefix = "advtrains_dtrack",
+	models_suffix = ".b3d",
+	shared_texture = "advtrains_ctrack_shared_split.png",
+	description = attrans("ATC split rail").." (betonové pražce)",
+	formats = {},
+	get_additional_definiton = assert(advtrains.split_atc_function),
+}, advtrains.trackpresets.t_30deg_straightonly)
+
+core.register_craft({
+	output = "advtrains:dtrack_split_concrete_placer",
+	recipe = {
+		{"mesecons_microcontroller:microcontroller0000", "", "mesecons_microcontroller:microcontroller0000"},
+		{"", "advtrains:dtrack_concrete_placer", ""},
+		{"", "", ""},
 	},
 })
 

@@ -223,6 +223,7 @@ dofile(advtrains.modpath.."/tracks.lua")
 dofile(advtrains.modpath.."/track_reg_helper.lua")
 dofile(advtrains.modpath.."/occupation.lua")
 dofile(advtrains.modpath.."/atc.lua")
+dofile(advtrains.modpath.."/atc_split.lua")
 dofile(advtrains.modpath.."/wagons.lua")
 dofile(advtrains.modpath.."/protection.lua")
 

@@ -8,6 +8,7 @@ local mods = {
 	"digistuff",
 	"ephesus",
 	"ethereal",
+	"quartzy",
 	"stoneblocks",
 	"xdecor",
 }

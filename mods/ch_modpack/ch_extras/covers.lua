@@ -223,7 +223,7 @@ register_cover("sand", {
 	description = "žlutý písek",
 	texture = "default_sand.png",
 	texture_size = 64,
-	groups = {crumbly = 3, sand = 1, falling_node = 1, attached_node = 1, not_blocking_trains = 1, ch_cover = 1},
+	groups = {crumbly = 3, falling_node = 1, attached_node = 1, not_blocking_trains = 1, ch_cover = 1},
 	sounds = default.node_sound_sand_defaults(),
 	item = "default:sand",
 })
@@ -232,7 +232,7 @@ register_cover("silver_sand", {
 	description = "bílý písek",
 	texture = "default_silver_sand.png",
 	texture_size = 64,
-	groups = {crumbly = 3, sand = 1, falling_node = 1, attached_node = 1, not_blocking_trains = 1, ch_cover = 1},
+	groups = {crumbly = 3, falling_node = 1, attached_node = 1, not_blocking_trains = 1, ch_cover = 1},
 	sounds = default.node_sound_sand_defaults(),
 	item = "default:silver_sand",
 })
@@ -241,7 +241,7 @@ register_cover("desert_sand", {
 	description = "pouštní písek",
 	texture = "default_desert_sand.png",
 	texture_size = 64,
-	groups = {crumbly = 3, sand = 1, falling_node = 1, attached_node = 1, not_blocking_trains = 1, ch_cover = 1},
+	groups = {crumbly = 3, falling_node = 1, attached_node = 1, not_blocking_trains = 1, ch_cover = 1},
 	sounds = default.node_sound_sand_defaults(),
 	item = "default:desert_sand",
 })
@@ -251,7 +251,7 @@ if minetest.get_modpath("summer") then
 		description = "plážový písek",
 		texture = "sabbia_mare_2.png",
 		texture_size = 64,
-		groups = {crumbly = 3, sand = 1, falling_node = 1, attached_node = 1, not_blocking_trains = 1, ch_cover = 1},
+		groups = {crumbly = 3, falling_node = 1, attached_node = 1, not_blocking_trains = 1, ch_cover = 1},
 		sounds = default.node_sound_sand_defaults(),
 		item = "summer:sabbia_mare",
 	})
