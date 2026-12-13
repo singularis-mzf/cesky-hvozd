@@ -182,7 +182,7 @@ function doors.get_door_side(door_pos, door_node, pos, wc_mode) -- => "inside" o
 	assert(door_node)
 	assert(pos)
 	if wc_mode == nil then
-		wc_mode = 1
+		error("wc_mode not passed to doors.get_door_side()!")
 	end
 	local ndef = core.registered_nodes[door_node.name]
 	if ndef == nil or type(ndef.mesh) ~= "string" then
@@ -311,12 +311,13 @@ function doors.check_player_privs(pos, meta, clicker)
 		end
 	end
 	-- occupied WC door?
-	if core.is_player(clicker) and meta:get_int("zachodove") ~= 0 then
+	local wc_mode = meta:get_int("zachodove")
+	if core.is_player(clicker) and wc_mode ~= 0 then
 		local pos_above = vector.offset(pos, 0, 1, 0)
 		local node_above = core.get_node(pos_above)
 		if
 			doors.is_hidden(node_above.name) == "red" and
-			doors.get_door_side(pos, core.get_node(pos), assert(clicker:get_pos())) == "outside"
+			doors.get_door_side(pos, core.get_node(pos), assert(clicker:get_pos()), wc_mode) == "outside"
 		then
 			core.chat_send_player(clicker_name, "Obsazeno!")
 			return false

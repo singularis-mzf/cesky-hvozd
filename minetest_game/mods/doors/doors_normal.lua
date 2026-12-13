@@ -152,7 +152,7 @@ function doors.door_toggle(pos, node, clicker)
 	print("door node at "..core.pos_to_string(pos).." set to "..new_node.name.."/"..new_node.param2..".\n"..
 		"Node above: "..dump2(core.get_node(vector.offset(pos, 0, 1, 0))).."\nNew mesh = "..
 		tostring((core.registered_nodes[new_node.name or ""] or {}).mesh)..
-		"\nNew player side = "..tostring(clicker and doors.get_door_side(pos, new_node, clicker:get_pos()) or nil))
+		"\nNew player side = "..tostring(clicker and doors.get_door_side(pos, new_node, clicker:get_pos(), wc_mode) or nil))
 		]]
 
 	return true
