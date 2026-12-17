@@ -127,7 +127,7 @@ local function teleporter_on_use(itemstack, player, pointed_thing)
 	local old_pos = player:get_pos()
 
 	-- check for trest
-	local trest = ch_core.je_ve_vykonu_trestu(player_name)
+	local trest = ch_core.je_ve_vykonu_trestu(player_name) or 0
 	if trest > 0 then
 		ch_core.systemovy_kanal(player_name, "Chyba: jste ve výkonu trestu odnětí svobody.")
 		minetest.log("action", "Teleporter failed for "..player_name.." at "..minetest.pos_to_string(old_pos).." due to trest "..trest)
