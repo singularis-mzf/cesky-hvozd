@@ -59,6 +59,12 @@ local default_sounds = {
     -- Linka 2 (Rasterdam)
     {"Zajačí vrch", {{name = "ch_say_pz_rzav", start_time = 1.35, length = 2.85, sk = true}}},
     {"Veterná", {{name = "ch_say_pz_rvet", start_time = 1.35, length = 3.1, sk = true}}},
+    -- Linka 3 (Rasterdam)
+    {"Gaštanová alej", {{name = "ch_say_pz_rgaa", start_time = 1.35, length = 2.79, sk = true}}},
+    {"Brečtanová", {{name = "ch_say_pz_rbre", start_time = 1.35, length = 2.44, sk = true}}},
+    {"Krtkův tunel", {{name = "ch_say_pz_rtun_cz", start_time = 1.35, length = 2.58, sk = false}}},
+    {"Priemyselná", {{name = "ch_say_pz_rpri", start_time = 1.35, length = 2.58, sk = true}}},
+    {"Zlaté piesky", {{name = "ch_say_pz_rzlp", start_time = 1.35, length = 2.61, sk = true}}},
     --
 
     -- Linka S1 (cílové vedení)
@@ -119,6 +125,12 @@ local default_sounds = {
     -- Linka 2 (Rasterdam)
     {"Příští zastávka: Zajačí vrch", {{name = "ch_say_pz_rzav", length = 2.85, sk = true}}},
     {"Příští zastávka: Veterná", {{name = "ch_say_pz_rvet", length = 3.1, sk = true}}},
+    -- Linka 3 (Rasterdam)
+    {"Příští zastávka: Gaštanová alej", {{name = "ch_say_pz_rgaa", length = 2.79, sk = true, replacement_from = "Koncová zastávka", replacement_to = "Koncová zastávka (sk)"}}},
+    {"Příští zastávka: Brečtanová", {{name = "ch_say_pz_rbre", length = 2.44, sk = true}}},
+    {"Příští zastávka: Krtkův tunel", {{name = "ch_say_pz_rtun_cz", length = 2.58, sk = false}}},
+    {"Příští zastávka: Priemyselná", {{name = "ch_say_pz_rpri", length = 2.58, sk = true}}},
+    {"Příští zastávka: Zlaté piesky", {{name = "ch_say_pz_rzlp", length = 2.61, sk = true, replacement_from = "Koncová zastávka", replacement_to = "Koncová zastávka (sk)"}}},
     --
     {"Koncová zastávka", {{name = "ch_say_koncova_zastavka_cz", length = 1.5}}},
     {"Koncová zastávka (sk)", {{name = "ch_say_koncova_zastavka_sk", length = 2.05}}},

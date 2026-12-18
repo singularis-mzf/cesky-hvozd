@@ -41,7 +41,6 @@ local function normalize_players(player_names)
     end
 end
 
-
 local say_next
 say_next = function(args)
     local player_name = args.player_name
@@ -125,7 +124,6 @@ function ch_say.register_sound(text, parts)
     ch_say.sounds[text] = new_sound
     return true
 end
-
 
 function ch_say.say(channel, player_names, texts)
     assert(type(channel) == "string")
