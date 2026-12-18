@@ -819,6 +819,10 @@ function ildb.remove_tcb_at(pos, pname, skip_tsrepair)
 	--atdebug("remove_tcb_at",pos)
 	local pts = advtrains.encode_pos(pos)
 	local old_tcb = track_circuit_breaks[pts]
+	if old_tcb == nil then
+		core.log("error", "No TCB found at "..core.pos_to_string(pos).." when removing it!")
+		old_tcb = {}
+	end
 	-- unassign signals if defined
 	for connid=1,2 do
 		if old_tcb[connid].signal then
