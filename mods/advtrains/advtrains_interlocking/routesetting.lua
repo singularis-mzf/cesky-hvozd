@@ -119,7 +119,7 @@ function ilrs.set_route(signal, route, try)
 					end
 				end
 				if not try then
-					ilrs.add_route_lock(lp, c_ts_id, "Route '"..rtename.."' from signal '"..signalname.."'", signal)
+					ilrs.add_route_lock(lp, c_ts_id, "Cesta '"..rtename.."' z návěstidla '"..signalname.."'", signal)
 					c_lckp[#c_lckp+1] = lp
 				end
 			else
@@ -146,7 +146,7 @@ function ilrs.set_route(signal, route, try)
 			c_ts.route = {
 				origin = signal,
 				entry = c_sigd,
-				rsn = "Route '"..rtename.."' from signal '"..signalname.."', segment #"..i,
+				rsn = "Cesta '"..rtename.."' z návěstidla '"..signalname.."', segment #"..i,
 				first = first,
 			}
 			c_ts.route_post = {

@@ -1112,3 +1112,71 @@ minetest.register_on_player_receive_fields(function(player, formname, fields)
 		return
 	end
 end)
+
+core.register_chatcommand("kontrolacest", {
+	params = "",
+	description = "Najde a vypíše až 20 neplatných vlakových cest",
+	privs = {interlocking = true},
+	func = function(player_name, params)
+		local player = core.get_player_by_name(player_name)
+		if not player then
+			return false, "Neplatný hráčský objekt"
+		end
+		local player_pos = player:get_pos()
+		local results = {}
+		local total_sides, total_routes = 0, 0
+		for pts, tcb in pairs(ildb.get_all_tcb()) do
+			local pos = advtrains.decode_pos(pts)
+			if pos and type(tcb) == "table" then
+				for s = 1, 2 do
+					if type(tcb[s]) == "table" and type(tcb[s].routes) == "table" and #tcb[s].routes ~= 0 then
+						total_sides = total_sides + 1
+						for idx, route in ipairs(tcb[s].routes) do
+							total_routes = total_routes + 1
+							local ok, valid = pcall(atil.check_route_valid, route, {p = pos, s = s})
+							if not ok or not valid then
+								local display_pos_v = tcb[s].signal or pos
+								local route_name = route and route.name
+								if not route_name then
+									route_name = "#"..idx
+								end
+								table.insert(results, {
+									side = s,
+									idx = idx,
+									display_pos = core.pos_to_string(display_pos_v),
+									route_name = route_name,
+									distance = math.round(vector.distance(player_pos, display_pos_v)),
+								})
+							end
+						end
+					end
+				end
+			end
+		end
+		table.sort(results, function(a, b)
+			if a.distance ~= b.distance then
+				return a.distance < b.distance
+			elseif a.side ~= b.side then
+				return a.side < b.side
+			elseif a.idx ~= b.idx then
+				return a.idx < b.idx
+			else
+				return a.display_pos < b.display_pos
+			end
+		end)
+		while #results > 20 do
+			results[#results] = nil
+		end
+		if #results == 0 then
+			core.chat_send_player(player_name, "Všechny vlakové cesty jsou v pořádku.")
+			return true
+		end
+		for i, res in ipairs(results) do
+			results[i] = string.format("- %s %s <%d m>", res.display_pos, res.route_name, res.distance)
+		end
+		results[1] = string.format("Nalezeno neplatných vlakových cest: %d (celkem %d cest, %d stran TCB)\n%s",
+			#results, total_routes, total_sides, results[1])
+		core.chat_send_player(player_name, table.concat(results, "\n"))
+		return true
+	end,
+})
