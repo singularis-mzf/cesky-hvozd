@@ -1124,13 +1124,29 @@ core.register_chatcommand("kontrolacest", {
 		end
 		local player_pos = player:get_pos()
 		local results = {}
-		local total_sides, total_routes = 0, 0
+		local total_sides, total_routes, total_arsdis = 0, 0, 0
 		for pts, tcb in pairs(ildb.get_all_tcb()) do
 			local pos = advtrains.decode_pos(pts)
 			if pos and type(tcb) == "table" then
 				for s = 1, 2 do
 					if type(tcb[s]) == "table" and type(tcb[s].routes) == "table" and #tcb[s].routes ~= 0 then
 						total_sides = total_sides + 1
+						if tcb[s].signal ~= nil and tcb[s].ars_disabled == true then
+							total_arsdis = total_arsdis + 1
+							local signal_name = tcb[s].signal_name
+							if signal_name ~= nil then
+								signal_name = signal_name.." (ARS vypnuto)"
+							else
+								signal_name = "(ARS vypnuto)"
+							end
+							table.insert(results, {
+								side = s,
+								idx = -1,
+								display_pos = core.pos_to_string(tcb[s].signal),
+								route_name = signal_name,
+								distance = math.round(vector.distance(player_pos, tcb[s].signal)),
+							})
+						end
 						for idx, route in ipairs(tcb[s].routes) do
 							total_routes = total_routes + 1
 							local ok, valid = pcall(atil.check_route_valid, route, {p = pos, s = s})
@@ -1174,8 +1190,8 @@ core.register_chatcommand("kontrolacest", {
 		for i, res in ipairs(results) do
 			results[i] = string.format("- %s %s <%d m>", res.display_pos, res.route_name, res.distance)
 		end
-		results[1] = string.format("Nalezeno neplatných vlakových cest: %d (celkem %d cest, %d stran TCB)\n%s",
-			#results, total_routes, total_sides, results[1])
+		results[1] = string.format("Nalezeno %d neplatných vlakových cest, %d návěstidel s vypnutým ARS (celkem %d cest, %d stran TCB):\n%s",
+			#results, total_arsdis, total_routes, total_sides, results[1])
 		core.chat_send_player(player_name, table.concat(results, "\n"))
 		return true
 	end,

@@ -53,6 +53,7 @@ Can't place: not pointing at node=Kolej nelze umístit: chybí podloží
 Can't place: protected position!=Kolej nelze umístit: prostor je chráněn!
 Can't place: space occupied!=Kolej nelze umístit: prostor je již zabrán!
 Can't remove TCB: Both sides must have no track section and no signal assigned!=Nemohu odstranit TCB: Obě strany nesmějí mít zvolenou kolejovou sekci ani přiřazený signál!
+Can't remove TCB: Both sides must have no signal assigned!=Nemohu odstranit TCB: Žádná ze stran nesmí mít přiřazený signál!
 Can't remove TCB: Side @1 forbids modification (shouldn't happen).=Nemohu odstranit TCB: strana @1 brání změně (nemělo by nastat).
 Cancel Route=Zrušit vlakovou cestu
 Cancel=Zrušit
