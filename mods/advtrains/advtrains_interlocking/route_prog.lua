@@ -304,7 +304,7 @@ local function check_advance_valid(tcbpos, rp)
 	else
 		-- else, we need to check whether this TS actually borders
 		local start_tcbs = advtrains.interlocking.db.get_tcbs(lri)
-		if not start_tcbs.ts_id then
+		if not start_tcbs or not start_tcbs.ts_id then
 			return false, false
 		end
 		
