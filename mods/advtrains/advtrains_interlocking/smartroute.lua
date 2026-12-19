@@ -88,7 +88,7 @@ function sr.rescan(pname, sigd, tcbs, find_more_than, searching_shunt, pname)
 			local rsout = c_ts.rs_cache[bgn_pts]
 			if rsout then
 				for _, end_sigd in ipairs(c_ts.tc_breaks) do
-					end_pkey = advtrains.encode_pos(end_sigd.p)
+					local end_pkey = advtrains.encode_pos(end_sigd.p)
 					if rsout[end_pkey] then
 						--atdebug("(SR) Section",c_ts_id,c_ts.name,"has way",c_sigd,"->",end_sigd)
 						local nsigd = {p=end_sigd.p, s = end_sigd.s==1 and 2 or 1} -- invert to other side
